@@ -1,0 +1,214 @@
+/* Base Styles & Structural Sizing */
+html, body {
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    font-family: 'Montserrat', sans-serif;
+    color: #fff;
+}
+
+.h-100-vh {
+    height: 100vh;
+}
+
+/* Palette Overrides */
+.bg-black {
+    background-color: #000000 !important;
+}
+
+.bg-dark {
+    background-color: #121212 !important;
+}
+
+.bg-dark-gray {
+    background-color: #181818 !important;
+}
+
+.text-gray {
+    color: #b3b3b3 !important;
+}
+
+.spotify-green {
+    color: #1db954 !important;
+}
+
+.bg-spotify-green {
+    background-color: #1db954 !important;
+    border: none;
+}
+
+.bg-spotify-green:hover {
+    background-color: #1ed760 !important;
+}
+
+/* Scrollbars styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #888;
+}
+
+.playlist-scroll {
+    max-height: 250px;
+}
+
+/* Navigation Overrides */
+.sidebar {
+    border-right: 1px solid #282828;
+}
+
+.sidebar a {
+    transition: color 0.2s ease-in-out;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.sidebar a:hover, .sidebar a.active {
+    color: #ffffff !important;
+}
+
+.hover-white {
+    transition: color 0.2s ease;
+}
+
+.hover-white:hover {
+    color: #ffffff !important;
+}
+
+/* Content Area Utilities */
+.btn-black {
+    background-color: #090909;
+    border: none;
+}
+
+.btn-black:hover {
+    background-color: #1a1a1a;
+}
+
+/* Rectangular Quick Link Cards */
+.quick-link-card {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.quick-link-card:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.quick-link-card .play-hover-btn {
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    transform: translateY(5px);
+}
+
+.quick-link-card:hover .play-hover-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Spotify Grid Cards (Square) */
+.spotify-card {
+    background-color: #181818;
+    border: none;
+    border-radius: 8px;
+    padding: 16px;
+    transition: background-color 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.spotify-card:hover {
+    background-color: #282828;
+}
+
+.spotify-card img {
+    border-radius: 6px;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+/* Card hover green play button */
+.spotify-card .play-btn {
+    position: absolute;
+    right: 24px;
+    bottom: 80px;
+    background-color: #1db954;
+    color: #000;
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.spotify-card:hover .play-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.spotify-card .play-btn:hover {
+    transform: scale(1.06);
+    background-color: #1ed760;
+}
+
+/* Playback Bar Sizing */
+.playback-bar {
+    height: 90px;
+    border-top: 1px solid #282828;
+    z-index: 1000;
+}
+
+/* Custom Seek and Volume Slider Input Customization */
+.player-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #535353;
+    border-radius: 2px;
+    outline: none;
+    transition: background 0.1s ease;
+}
+
+.player-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffffff;
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.1s ease;
+}
+
+.player-slider:hover {
+    background: #1db954; /* Green track highlight on hover */
+}
+
+.player-slider:hover::-webkit-slider-thumb {
+    opacity: 1;
+}
+
+.player-slider:focus {
+    box-shadow: none;
+    outline: none;
+}

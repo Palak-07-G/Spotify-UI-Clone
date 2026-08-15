@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Web Player Clone</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts (Montserrat) -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container-fluid p-0 d-flex flex-column h-100-vh">
+        <!-- Main Application Area -->
+        <div class="row g-0 flex-grow-1 overflow-hidden" style="height: calc(100vh - 90px);">
+            
+            <!-- Sidebar (Hidden on small mobile screens) -->
+            <nav class="col-md-3 col-lg-2 d-none d-md-flex flex-column justify-content-between p-3 bg-black text-white sidebar">
+                <div>
+                    <!-- Spotify Logo -->
+                    <a href="#" class="d-flex align-items-center mb-4 text-white text-decoration-none">
+                        <i class="fa-brands fa-spotify fa-2xl me-2 spotify-green"></i>
+                        <span class="fs-4 fw-bold">Spotify</span>
+                    </a>
+
+                    <!-- Navigation Links -->
+                    <ul class="nav nav-pills flex-column mb-4">
+                        <li class="nav-item mb-2">
+                            <a href="#" class="nav-link text-white active bg-transparent px-0">
+                                <i class="fa-solid fa-house me-3 fs-5"></i> Home
+                            </a>
+                        </li>
+                        <li class="nav-item mb-2">
+                            <a href="#" class="nav-link text-gray px-0">
+                                <i class="fa-solid fa-magnifying-glass me-3 fs-5"></i> Search
+                            </a>
+                        </li>
+                        <li class="nav-item mb-2">
+                            <a href="#" class="nav-link text-gray px-0">
+                                <i class="fa-solid fa-lines-leaning me-3 fs-5"></i> Your Library
+                            </a>
+                        </li>
+                    </ul>
+
+                    <!-- Playlists / Library Actions -->
+                    <ul class="nav flex-column mb-3">
+                        <li class="nav-item mb-2">
+                            <a href="#" class="nav-link px-0 text-gray">
+                                <span class="bg-white text-black rounded-1 p-1 me-3 d-inline-flex align-items-center justify-content-center" style="width: 24px; height: 24px;">
+                                    <i class="fa-solid fa-plus text-black"></i>
+                                </span> Create Playlist
+                            </a>
+                        </li>
+                        <li class="nav-item mb-2">
+                            <a href="#" class="nav-link px-0 text-gray">
+                                <span class="text-white rounded-1 p-1 me-3 d-inline-flex align-items-center justify-content-center" style="width: 24px; height: 24px; background: linear-gradient(135deg, #450af5, #c4efd9);">
+                                    <i class="fa-solid fa-heart"></i>
+                                </span> Liked Songs
+                            </a>
+                        </li>
+                    </ul>
+                    <hr class="border-secondary opacity-25">
+
+                    <!-- Standard Playlist List -->
+                    <div class="playlist-scroll overflow-y-auto">
+                        <ul class="list-unstyled text-gray">
+                            <li class="py-1"><a href="#" class="text-decoration-none text-gray">Coding Sessions</a></li>
+                            <li class="py-1"><a href="#" class="text-decoration-none text-gray">Focus Lofi Beats</a></li>
+                            <li class="py-1"><a href="#" class="text-decoration-none text-gray">Gym Mix 2026</a></li>
+                            <li class="py-1"><a href="#" class="text-decoration-none text-gray">Late Night Drive</a></li>
+                            <li class="py-1"><a href="#" class="text-decoration-none text-gray">Discover Weekly</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Sidebar footer -->
+                <div>
+                    <a href="#" class="text-gray text-decoration-none fs-6 hover-white">
+                        <i class="fa-regular fa-circle-down me-2"></i> Install App
+                    </a>
+                </div>
+            </nav>
+
+            <!-- Main Content Area -->
+            <main class="col col-md-9 col-lg-10 bg-dark text-white p-4 overflow-y-auto content-area">
+                <!-- Top Header Navigation -->
+                <header class="d-flex justify-content-between align-items-center mb-4 py-2 sticky-top bg-dark">
+                    <div class="d-flex align-items-center gap-2">
+                        <button class="btn btn-black rounded-circle text-white d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button class="btn btn-black rounded-circle text-white d-flex align-items-center justify-content-center" style="width: 32px; height: 32px;">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+                    </div>
+                    <!-- User Account Dropdown -->
+                    <div class="dropdown">
+                        <button class="btn btn-black text-white rounded-pill px-3 py-1 d-flex align-items-center gap-2 border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="background-color: #282828;">
+                            <img src="https://picsum.photos/50/50?random=9" class="rounded-circle" alt="User Avatar" style="width: 24px; height: 24px; object-fit: cover;">
+                            <span class="d-none d-sm-inline fw-bold">Guest User</span>
+                            <i class="fa-solid fa-caret-down"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end bg-dark-gray border-secondary">
+                            <li><a class="dropdown-item" href="#">Account</a></li>
+                            <li><a class="dropdown-item" href="#">Profile</a></li>
+                            <li><a class="dropdown-item" href="#">Settings</a></li>
+                            <li><hr class="dropdown-divider border-secondary"></li>
+                            <li><a class="dropdown-item" href="#">Log out</a></li>
+                        </ul>
+                    </div>
+                </header>
+
+                <!-- Time-based Greeting -->
+                <h2 class="fw-bold mb-4" id="welcome-message">Good Day</h2>
+
+                <!-- Quick Links Grid -->
+                <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 mb-5">
+                    <div class="col">
+                        <div class="quick-link-card d-flex align-items-center p-0" onclick="playSongById(0)">
+                            <img src="https://picsum.photos/300/300?random=1" alt="Album" style="width:80px; height:80px; object-fit:cover;">
+                            <div class="p-3 fw-bold flex-grow-1">Synth Wave Retro</div>
+                            <div class="pe-3 play-hover-btn">
+                                <button class="btn bg-spotify-green rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="fa-solid fa-play text-black"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="quick-link-card d-flex align-items-center p-0" onclick="playSongById(1)">
+                            <img src="https://picsum.photos/300/300?random=2" alt="Album" style="width:80px; height:80px; object-fit:cover;">
+                            <div class="p-3 fw-bold flex-grow-1">Lo-Fi Study Session</div>
+                            <div class="pe-3 play-hover-btn">
+                                <button class="btn bg-spotify-green rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="fa-solid fa-play text-black"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="quick-link-card d-flex align-items-center p-0" onclick="playSongById(2)">
+                            <img src="https://picsum.photos/300/300?random=3" alt="Album" style="width:80px; height:80px; object-fit:cover;">
+                            <div class="p-3 fw-bold flex-grow-1">Chill Ambient Room</div>
+                            <div class="pe-3 play-hover-btn">
+                                <button class="btn bg-spotify-green rounded-circle d-flex align-items-center justify-content-center" style="width: 40px; height: 40px;">
+                                    <i class="fa-solid fa-play text-black"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Custom Album Row Dynamic Generation -->
+                <h4 class="fw-bold mb-3">Made For You</h4>
+                <div id="card-grid" class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-4 mb-5">
+                    <!-- Loaded dynamically via app.js -->
+                </div>
+            </main>
+        </div>
+
+        <!-- Persistent Bottom Playback Bar -->
+        <footer class="bg-dark-gray text-white px-3 py-2 d-flex justify-content-between align-items-center playback-bar">
+            <!-- Left Panel: Current Track Details -->
+            <div class="d-flex align-items-center gap-3" style="width: 30%; min-width: 150px;">
+                <img src="https://picsum.photos/300/300?random=1" id="player-album-art" alt="Album Art" class="rounded" style="width: 56px; height: 56px; object-fit: cover;">
+                <div class="overflow-hidden">
+                    <h6 class="mb-0 text-truncate text-white" id="player-track-title" style="max-width: 140px;">Synth Wave Retro</h6>
+                    <span class="text-gray small text-truncate d-block" id="player-track-artist" style="max-width: 140px;">Retroworld Collective</span>
+                </div>
+                <button class="btn p-0 text-gray hover-white" id="like-btn">
+                    <i class="fa-regular fa-heart"></i>
+                </button>
+            </div>
+
+            <!-- Center Panel: Audio Control Interface -->
+            <div class="d-flex flex-column align-items-center justify-content-center flex-grow-1 flex-md-grow-0" style="width: 40%; max-width: 600px;">
+                <div class="d-flex align-items-center gap-3 gap-md-4 mb-2">
+                    <button class="btn p-0 text-gray hover-white fs-6" id="shuffle-btn"><i class="fa-solid fa-shuffle"></i></button>
+                    <button class="btn p-0 text-gray hover-white fs-5" id="prev-btn"><i class="fa-solid fa-backward-step"></i></button>
+                    <button class="btn bg-white text-black rounded-circle d-flex align-items-center justify-content-center" id="play-btn-main" style="width: 36px; height: 36px;">
+                        <i class="fa-solid fa-play fs-5"></i>
+                    </button>
+                    <button class="btn p-0 text-gray hover-white fs-5" id="next-btn"><i class="fa-solid fa-forward-step"></i></button>
+                    <button class="btn p-0 text-gray hover-white fs-6" id="repeat-btn"><i class="fa-solid fa-repeat"></i></button>
+                </div>
+                
+                <!-- Track Timeline/Seek Bar -->
+                <div class="d-flex align-items-center w-100 gap-2">
+                    <span class="text-gray small" id="current-time">0:00</span>
+                    <input type="range" class="form-range player-slider" id="progress-slider" min="0" max="100" value="0">
+                    <span class="text-gray small" id="total-time">0:00</span>
+                </div>
+            </div>
+
+            <!-- Right Panel: Utilities & Volume -->
+            <div class="d-none d-md-flex align-items-center justify-content-end gap-3" style="width: 30%; min-width: 150px;">
+                <button class="btn p-0 text-gray hover-white"><i class="fa-solid fa-microphone"></i></button>
+                <button class="btn p-0 text-gray hover-white"><i class="fa-solid fa-list-ul"></i></button>
+                <button class="btn p-0 text-gray hover-white" id="mute-btn">
+                    <i class="fa-solid fa-volume-high"></i>
+                </button>
+                <input type="range" class="form-range player-slider" id="volume-slider" min="0" max="100" value="80" style="width: 100px;">
+            </div>
+        </footer>
+    </div>
+
+    <!-- Bootstrap 5 bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="app.js"></script>
+</body>
+</html>
